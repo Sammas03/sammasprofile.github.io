@@ -5,13 +5,13 @@ import { useDissolveOnScroll } from './useDissolveOnScroll'
 const projects = [
   {
     id: '01',
-    name: 'BamBreeze Crafts · Shopify',
-    desc: 'Brand & landing design for an Eastern-aesthetic crafts Shopify store — product showcase, brand storytelling and a bamboo-inspired visual identity.',
-    tags: ['Shopify', 'Figma', 'Branding', 'Marketing'],
-    type: 'E-commerce',
-    color: '#7a9b6e',
+    name: 'Product Marketing Design',
+    desc: 'A product marketing design portfolio covering visual campaigns, brand storytelling, promotional assets and conversion-focused landing page design.',
+    tags: ['Figma', 'Marketing', 'Branding', 'Visual'],
+    type: 'Design',
+    color: '#a259ff',
     status: 'live',
-    url: 'https://bambreezecrafts.com',
+    url: 'https://www.figma.com/design/6PxSveV3rWYlnUqwTU0a8m/Figma-basics?node-id=601-9&t=yFgnqtc6xKG6eaUP-1',
     image: '/projects/bambreeze-showcase.jpg',
     logo: '/projects/bambreeze-logo.png',
     platformIcon: 'shopify',
@@ -48,7 +48,7 @@ const projects = [
   },
 ]
 
-// Inline SVG icons for project platforms (no external dependency)
+// Inline SVG icons for project platforms
 const PlatformIcon = ({ kind }: { kind: string }) => {
   if (kind === 'shopify') {
     return (
@@ -124,6 +124,9 @@ export default function Projects() {
                     <div className="visual-orb" />
                   </>
                 )}
+                {project.logo && (
+                  <img className="visual-logo" src={project.logo} alt={`${project.name} logo`} />
+                )}
                 {project.platformIcon && (
                   <div className="visual-platform-icon">
                     <PlatformIcon kind={project.platformIcon} />
@@ -132,12 +135,7 @@ export default function Projects() {
                 <span className="visual-type">{project.type}</span>
               </div>
 
-              <h3 className="project-name">
-                {project.logo && (
-                  <img className="project-logo" src={project.logo} alt={`${project.name} logo`} />
-                )}
-                {project.name}
-              </h3>
+              <h3 className="project-name">{project.name}</h3>
               <p className="project-desc">{project.desc}</p>
 
               <div className="project-tags">
@@ -293,16 +291,29 @@ export default function Projects() {
           50% { transform: translate(10px, -10px); }
         }
 
+        .visual-logo {
+          position: absolute;
+          bottom: 10px;
+          left: 10px;
+          width: 40px;
+          height: 40px;
+          object-fit: contain;
+          border-radius: 6px;
+          background: rgba(0, 0, 0, 0.45);
+          backdrop-filter: blur(6px);
+          padding: 4px;
+        }
+
         .visual-platform-icon {
           position: absolute;
           top: 10px;
-          left: 10px;
-          width: 32px;
+          right: 10px;
+          width: 28px;
           height: 32px;
           background: rgba(0, 0, 0, 0.55);
           backdrop-filter: blur(6px);
           border-radius: 6px;
-          padding: 4px;
+          padding: 4px 3px;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -332,17 +343,6 @@ export default function Projects() {
           font-weight: 700;
           margin-bottom: 8px;
           color: var(--text-primary);
-          display: flex;
-          align-items: center;
-          gap: 10px;
-        }
-
-        .project-logo {
-          width: 28px;
-          height: 28px;
-          object-fit: contain;
-          border-radius: 4px;
-          flex-shrink: 0;
         }
 
         .project-desc {
