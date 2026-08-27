@@ -86,7 +86,14 @@ export default function Projects() {
           desc="Experimental projects built the vibe coding way, covering Web, 3D, AI tools and more."
         />
 
-        <div className="lang-toggle-row">
+        <div className="lang-toggle-bar">
+          <button
+            className={`lang-toggle ${phase === 'converting' ? 'converting' : ''}`}
+            onClick={handleToggleLang}
+            disabled={phase === 'converting'}
+          >
+            EN / 中
+          </button>
           {phase === 'converting' && (
             <span className="lang-status">
               <span className="accent">{'> '}</span>
@@ -101,13 +108,6 @@ export default function Projects() {
               {lang === 'zh' ? '转换完成' : 'Conversion done'}
             </span>
           )}
-          <button
-            className={`lang-toggle ${phase === 'converting' ? 'converting' : ''}`}
-            onClick={handleToggleLang}
-            disabled={phase === 'converting'}
-          >
-            EN / 中
-          </button>
         </div>
 
         <div className={`projects-grid ${phase === 'converting' ? 'lang-converting' : ''}`} key={animKey}>
@@ -316,12 +316,12 @@ export default function Projects() {
           transform: translateX(4px);
         }
 
-        .lang-toggle-row {
+        .lang-toggle-bar {
           display: flex;
           align-items: center;
-          gap: 16px;
-          margin-bottom: 32px;
-          margin-top: -16px;
+          gap: 12px;
+          margin-top: -20px;
+          margin-bottom: 28px;
         }
 
         .lang-toggle {
