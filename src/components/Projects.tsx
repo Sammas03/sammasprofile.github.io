@@ -70,11 +70,7 @@ export default function Projects() {
                 </span>
               </div>
 
-              <div className="project-visual">
-                <div className="visual-grid" />
-                <div className="visual-orb" />
-                <span className="visual-type">{project.type}</span>
-              </div>
+              <span className="project-type">{project.type}</span>
 
               <h3 className="project-name">{project.name}</h3>
               <p className="project-desc">{project.desc}</p>
@@ -189,49 +185,14 @@ export default function Projects() {
           50% { opacity: 0.4; }
         }
 
-        .project-visual {
-          height: 140px;
-          background: var(--bg-primary);
-          border-radius: 6px;
-          margin-bottom: 20px;
-          position: relative;
-          overflow: hidden;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-
-        .visual-grid {
-          position: absolute;
-          inset: 0;
-          background-image:
-            linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-          background-size: 20px 20px;
-        }
-
-        .visual-orb {
-          width: 60px;
-          height: 60px;
-          border-radius: 50%;
-          background: var(--card-color);
-          filter: blur(20px);
-          opacity: 0.6;
-          animation: orbFloat 4s ease-in-out infinite;
-        }
-
-        @keyframes orbFloat {
-          0%, 100% { transform: translate(0, 0); }
-          50% { transform: translate(10px, -10px); }
-        }
-
-        .visual-type {
-          position: absolute;
-          bottom: 8px;
-          right: 12px;
+        .project-type {
+          display: inline-block;
           font-family: var(--font-mono);
           font-size: 0.65rem;
-          color: var(--text-dim);
+          color: var(--card-color);
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          margin-bottom: 12px;
         }
 
         .project-name {
