@@ -318,10 +318,10 @@ export default function Projects() {
 
         .lang-toggle-row {
           display: flex;
-          justify-content: center;
           align-items: center;
           gap: 16px;
           margin-bottom: 32px;
+          margin-top: -16px;
         }
 
         .lang-toggle {
