@@ -5,13 +5,16 @@ import { useDissolveOnScroll } from './useDissolveOnScroll'
 const projects = [
   {
     id: '01',
-    name: 'Product Marketing Design',
-    desc: 'A product marketing design portfolio covering visual campaigns, brand storytelling, promotional assets and conversion-focused landing page design.',
-    tags: ['Figma', 'Marketing', 'Branding', 'Visual'],
-    type: 'Design',
-    color: '#a259ff',
+    name: 'BamBreeze Crafts · Shopify',
+    desc: 'Brand & landing design for an Eastern-aesthetic crafts Shopify store — product showcase, brand storytelling and a bamboo-inspired visual identity.',
+    tags: ['Shopify', 'Figma', 'Branding', 'Marketing'],
+    type: 'E-commerce',
+    color: '#7a9b6e',
     status: 'live',
-    url: 'https://www.figma.com/design/6PxSveV3rWYlnUqwTU0a8m/Figma-basics?node-id=601-9&t=yFgnqtc6xKG6eaUP-1',
+    url: 'https://bambreezecrafts.com',
+    image: '/projects/bambreeze-showcase.jpg',
+    logo: '/projects/bambreeze-logo.png',
+    platformIcon: 'shopify',
   },
   {
     id: '02',
@@ -44,6 +47,38 @@ const projects = [
     url: '#',
   },
 ]
+
+// Inline SVG icons for project platforms (no external dependency)
+const PlatformIcon = ({ kind }: { kind: string }) => {
+  if (kind === 'shopify') {
+    return (
+      <svg
+        className="platform-icon"
+        viewBox="0 0 109.5 124.5"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-label="Shopify"
+      >
+        <path
+          fill="#95BF47"
+          d="M74.7 14.8s-1.6.5-4.2 1.3c-.4-1.3-1.1-2.9-2-4.5-3-5.7-7.4-8.7-12.7-8.7-.4 0-.7 0-1.1.1-.2-.2-.3-.4-.5-.5-2.3-2.5-5.3-3.7-8.9-3.6-6.9.2-13.8 5.2-19.4 14.1-3.9 6.2-6.9 14-7.7 20l-13.7 4.2c-4 1.3-4.2 1.4-4.7 5.1C-.5 45.5-.4 46.4 0 47l64.4 11.6V14.7c-.1 0-.2.1-.3.1-.1-.1-.2 0-.3 0z"
+        />
+        <path
+          fill="#5E8E3E"
+          d="M74.7 14.8s-1.6.5-4.2 1.3c-.4-1.3-1.1-2.9-2-4.5-3-5.7-7.4-8.7-12.7-8.7-.4 0-.7 0-1.1.1-.2-.2-.3-.4-.5-.5-2.3-2.5-5.3-3.7-8.9-3.6-6.9.2-13.8 5.2-19.4 14.1-3.9 6.2-6.9 14-7.7 20l-13.7 4.2c-4 1.3-4.2 1.4-4.7 5.1C-.5 45.5-.4 46.4 0 47l64.4 11.6V14.7c-.1 0-.2.1-.3.1"
+        />
+        <path
+          fill="#FFF"
+          d="M93.2 28.3l-9.5 2.9c-.2-2.7-.8-6.5-2.5-9.7-2.5-4.7-6.4-7.3-10.9-7.8v-1.2c0-2.2-.6-4-1.7-5.3-2.3-2.7-6.7-2.6-11.5-.6v68.7l31.9 5.7c2.5.5 3.3-.4 3.7-2.4l8.4-42.5c.5-2.3-.3-3.4-2.3-4.2-1.7-.7-5.6-2.1-5.6-2.1z"
+        />
+        <path
+          fill="#FFF"
+          d="M73.5 39.4c-2.6-.9-5.5-1.4-8.6-1.4-8.9 0-14.9 5.1-14.9 13 0 6.4 4.2 9.5 9.7 11.7 4.2 1.7 5.7 2.9 5.7 5 0 2.6-2.5 3.9-6.1 3.9-4.1 0-7.6-1.4-10.3-2.7l-1.8 9.4c2.9 1.4 7.6 2.6 12.7 2.7 9.7 0 16.2-4.8 16.2-13.2 0-6.7-4.8-10-10.1-12.1-3.7-1.4-5.4-2.4-5.4-4.4 0-1.8 1.8-3.3 5-3.3 3.1 0 6.1.9 7.9 1.7l1.9-9.3z"
+        />
+      </svg>
+    )
+  }
+  return null
+}
 
 export default function Projects() {
   const dissolving = useDissolveOnScroll('projects')
@@ -81,12 +116,28 @@ export default function Projects() {
               </div>
 
               <div className="project-visual">
-                <div className="visual-grid" />
-                <div className="visual-orb" />
+                {project.image ? (
+                  <img className="visual-image" src={project.image} alt={project.name} />
+                ) : (
+                  <>
+                    <div className="visual-grid" />
+                    <div className="visual-orb" />
+                  </>
+                )}
+                {project.platformIcon && (
+                  <div className="visual-platform-icon">
+                    <PlatformIcon kind={project.platformIcon} />
+                  </div>
+                )}
                 <span className="visual-type">{project.type}</span>
               </div>
 
-              <h3 className="project-name">{project.name}</h3>
+              <h3 className="project-name">
+                {project.logo && (
+                  <img className="project-logo" src={project.logo} alt={`${project.name} logo`} />
+                )}
+                {project.name}
+              </h3>
               <p className="project-desc">{project.desc}</p>
 
               <div className="project-tags">
@@ -200,7 +251,7 @@ export default function Projects() {
         }
 
         .project-visual {
-          height: 140px;
+          height: 180px;
           background: var(--bg-primary);
           border-radius: 6px;
           margin-bottom: 20px;
@@ -209,6 +260,13 @@ export default function Projects() {
           display: flex;
           align-items: center;
           justify-content: center;
+        }
+
+        .visual-image {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
         }
 
         .visual-grid {
@@ -235,6 +293,27 @@ export default function Projects() {
           50% { transform: translate(10px, -10px); }
         }
 
+        .visual-platform-icon {
+          position: absolute;
+          top: 10px;
+          left: 10px;
+          width: 32px;
+          height: 32px;
+          background: rgba(0, 0, 0, 0.55);
+          backdrop-filter: blur(6px);
+          border-radius: 6px;
+          padding: 4px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .platform-icon {
+          width: 100%;
+          height: 100%;
+          display: block;
+        }
+
         .visual-type {
           position: absolute;
           bottom: 8px;
@@ -242,6 +321,9 @@ export default function Projects() {
           font-family: var(--font-mono);
           font-size: 0.65rem;
           color: var(--text-dim);
+          background: rgba(0, 0, 0, 0.5);
+          padding: 2px 6px;
+          border-radius: 3px;
         }
 
         .project-name {
@@ -250,6 +332,17 @@ export default function Projects() {
           font-weight: 700;
           margin-bottom: 8px;
           color: var(--text-primary);
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+
+        .project-logo {
+          width: 28px;
+          height: 28px;
+          object-fit: contain;
+          border-radius: 4px;
+          flex-shrink: 0;
         }
 
         .project-desc {
