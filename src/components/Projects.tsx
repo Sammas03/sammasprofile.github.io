@@ -86,6 +86,30 @@ export default function Projects() {
           desc="Experimental projects built the vibe coding way, covering Web, 3D, AI tools and more."
         />
 
+        <div className="lang-toggle-row">
+          {phase === 'converting' && (
+            <span className="lang-status">
+              <span className="accent">{'> '}</span>
+              {lang === 'zh' ? '转换为中文中' : 'Converting to English'}
+              <span className="loading-cursor">▋</span>
+            </span>
+          )}
+          {phase === 'done' && (
+            <span className="lang-status">
+              <span className="accent">{'> '}</span>
+              <span style={{ color: 'var(--accent)' }}>✓</span>{' '}
+              {lang === 'zh' ? '转换完成' : 'Conversion done'}
+            </span>
+          )}
+          <button
+            className={`lang-toggle ${phase === 'converting' ? 'converting' : ''}`}
+            onClick={handleToggleLang}
+            disabled={phase === 'converting'}
+          >
+            EN / 中
+          </button>
+        </div>
+
         <div className={`projects-grid ${phase === 'converting' ? 'lang-converting' : ''}`} key={animKey}>
           {projects.map((project, i) => (
             <motion.a
@@ -126,30 +150,6 @@ export default function Projects() {
               </div>
             </motion.a>
           ))}
-        </div>
-
-        <div className="lang-toggle-row">
-          {phase === 'converting' && (
-            <span className="lang-status">
-              <span className="accent">{'> '}</span>
-              {lang === 'zh' ? '转换为中文中' : 'Converting to English'}
-              <span className="loading-cursor">▋</span>
-            </span>
-          )}
-          {phase === 'done' && (
-            <span className="lang-status">
-              <span className="accent">{'> '}</span>
-              <span style={{ color: 'var(--accent)' }}>✓</span>{' '}
-              {lang === 'zh' ? '转换完成' : 'Conversion done'}
-            </span>
-          )}
-          <button
-            className={`lang-toggle ${phase === 'converting' ? 'converting' : ''}`}
-            onClick={handleToggleLang}
-            disabled={phase === 'converting'}
-          >
-            EN / 中
-          </button>
         </div>
       </div>
 
@@ -321,7 +321,7 @@ export default function Projects() {
           justify-content: center;
           align-items: center;
           gap: 16px;
-          margin-top: 28px;
+          margin-bottom: 32px;
         }
 
         .lang-toggle {
