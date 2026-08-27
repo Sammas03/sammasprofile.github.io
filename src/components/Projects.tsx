@@ -13,7 +13,7 @@ type Project = {
   typeZh: string
   tags: string[]
   color: string
-  status: 'live' | 'beta'
+  status: 'live' | 'beta' | 'archived'
   url: string
 }
 
@@ -28,7 +28,7 @@ const projects: Project[] = [
     typeZh: '设计',
     tags: ['Figma', 'Marketing', 'Branding', 'Visual'],
     color: '#a259ff',
-    status: 'live',
+    status: 'archived',
     url: 'https://www.figma.com/design/6PxSveV3rWYlnUqwTU0a8m/Figma-basics?node-id=601-9&t=yFgnqtc6xKG6eaUP-1',
   },
   {
@@ -236,6 +236,11 @@ export default function Projects() {
         .status-beta {
           color: var(--warning);
           background: rgba(255, 176, 0, 0.1);
+        }
+
+        .status-archived {
+          color: var(--text-dim);
+          background: rgba(255, 255, 255, 0.06);
         }
 
         .status-dot {
