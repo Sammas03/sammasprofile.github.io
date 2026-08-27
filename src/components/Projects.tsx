@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion'
 import { SectionHeader } from './TypeOnView'
 import { useDissolveOnScroll } from './useDissolveOnScroll'
+import bambreezeShowcase from '../assets/bambreeze-showcase.jpg'
+import bambreezeLogo from '../assets/bambreeze-logo.png'
 
 const projects = [
   {
@@ -12,8 +14,8 @@ const projects = [
     color: '#a259ff',
     status: 'live',
     url: 'https://www.figma.com/design/6PxSveV3rWYlnUqwTU0a8m/Figma-basics?node-id=601-9&t=yFgnqtc6xKG6eaUP-1',
-    image: '/projects/bambreeze-showcase.jpg',
-    logo: '/projects/bambreeze-logo.png',
+    image: bambreezeShowcase,
+    logo: bambreezeLogo,
     platformIcon: 'shopify',
   },
   {
