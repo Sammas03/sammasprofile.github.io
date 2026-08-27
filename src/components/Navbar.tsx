@@ -27,8 +27,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   // Glitch display text per nav item id (switch glitch)
   const [glitchText, setGlitchText] = useState<Record<string, string>>({})
-  // Idle glitch: active tab briefly shows a random emoji
-  const [idleEmoji, setIdleEmoji] = useState<string | null>(null)
+  // Idle glitch: active tab briefly shows glitch chars, then restores
   const glitchTimersRef = useRef<Record<string, ReturnType<typeof setTimeout>[]>>({})
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -108,7 +107,6 @@ export default function Navbar() {
   useEffect(() => {
     if (idleTimerRef.current) clearTimeout(idleTimerRef.current)
     if (idleRestoreRef.current) clearTimeout(idleRestoreRef.current)
-    setIdleEmoji(null)
 
     const item = navItems.find((n) => n.id === activeSection)
     if (!item) return

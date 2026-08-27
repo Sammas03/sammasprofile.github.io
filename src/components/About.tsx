@@ -29,12 +29,6 @@ const mbtiLetters = [
   { char: 'P', color: '#00ff9d' }, // Perceiving — Green
 ]
 
-const philosophy = [
-  { icon: '01', title: 'Code with Feelings', desc: 'Code is more than logic — it carries feeling. Every line is an expression.' },
-  { icon: '02', title: 'Build in Public', desc: 'Build in the open, grow through sharing. Vibe coding is an attitude.' },
-  { icon: '03', title: 'Ship Fast, Iterate', desc: 'Ship fast, iterate continuously. Perfection is the enemy of speed.' },
-]
-
 // Combined resume timeline — terminal git-log style
 // Each entry has EN and ZH versions
 type ResumeEntry = { type: 'edu' | 'work'; tagEn: string; tagZh: string; period: string; orgEn: string; orgZh: string; detailEn: string; detailZh: string }

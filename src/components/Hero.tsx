@@ -178,7 +178,7 @@ export default function Hero() {
         setLangIdx((prev) => (prev + 1) % titleLinesByLang.length)
         return
       }
-      const currentLineText = fullLinesText[lineIdx]
+      const currentLineTextLen = fullLinesText[lineIdx].length
       if (charIdx <= 0) {
         // Current line cleared, move up to previous line
         lineIdx -= 1
